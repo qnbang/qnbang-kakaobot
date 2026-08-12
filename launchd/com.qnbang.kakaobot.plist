@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.qnbang.kakaobot</string>
+
+    <!-- caffeinate로 감싸 봇이 도는 동안 시스템 절전 방지(-i 유휴절전, -s AC절전) -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-is</string>
+        <string>/usr/bin/python3</string>
+        <string>/Users/charlie/Library/Application Support/qnbang-kakaobot/kakaobot.py</string>
+    </array>
+
+    <!-- codex / kakaocli 를 찾도록 PATH 지정 -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/charlie</string>
+
+    <!-- 로그인 시 자동 실행 + 꺼지면 자동 재시작 -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- 재시작 폭주 방지: 크래시 시 10초 간격 -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/charlie/kakaobot.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/charlie/kakaobot.err.log</string>
+</dict>
+</plist>
